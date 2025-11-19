@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Result</title>
+
+    <style>
+        body {
+            background: #0f0f0f;
+            color: white;
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Main card (smaller box) */
+        .result-box {
+            width: 80%;                 /* Reduced */
+            max-width: 900px;           /* Reduced */
+            margin: 40px auto;
+            background: #161616;
+            border: 1px solid #333;
+            border-radius: 10px;
+            padding: 35px;
+        }
+
+        /* Heading centered + uppercase */
+        h3 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: white;
+            text-align: center;          /* Center */
+            text-transform: uppercase;   /* CAPITAL */
+        }
+
+        /* Table styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 35px;
+        }
+
+        th {
+            background: #1d1f21;
+            padding: 14px;
+            text-align: left;
+            font-size: 16px;
+            border-bottom: 1px solid #333;
+        }
+
+        td {
+            padding: 14px;
+            background: #101214;
+            border-bottom: 1px solid #222;
+            font-size: 15px;
+        }
+
+        /* Output text structure */
+        h4 {
+            margin: 10px 0;
+            font-size: 20px;
+            color: white;
+        }
+
+        /* Blue Download PDF button */
+        .btn-download {
+            background: #819c15ff;
+            color: white;
+            padding: 12px 22px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .btn-download:hover {
+            background: #96b323ff;
+        }
+
+        /* BACK button footer style */
+        .back-btn-container {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .back-btn-container a {
+            display: inline-block;
+            background: #819c15ff;
+            padding: 12px 30px;
+            font-size: 18px;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .back-btn-container a:hover {
+            background: #96b323ff;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="result-box">
+
+    <h3>{{ name }} - Result</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Subject</th>
+                <th>Marks</th>
+                <th>Grade</th>
+                <th>GP</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in subjects %}
+            <tr>
+                <td>{{ s[0] }}</td>
+                <td>{{ s[1] }}</td>
+                <td>{{ s[2] }}</td>
+                <td>{{ s[3] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h4>Total: {{ total }}</h4>
+    <h4>Percentage: {{ percentage }}%</h4>
+    <h4>CGPA: {{ cgpa }}</h4>
+
+    <form method="POST" action="/download_pdf">
+        <input type="hidden" name="name" value="{{ name }}">
+        <input type="hidden" name="maxm" value="{{ maxm }}">
+        <input type="hidden" name="subjects" value="{{ subjects }}">
+        <input type="hidden" name="total" value="{{ total }}">
+        <input type="hidden" name="percentage" value="{{ percentage }}">
+        <input type="hidden" name="cgpa" value="{{ cgpa }}">
+
+        <button class="btn-download" type="submit">Download PDF</button>
+    </form>
+
+    <div class="back-btn-container">
+        <a href="/">Back</a>
+    </div>
+
+</div>
+
+</body>
+</html>
